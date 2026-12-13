@@ -1,5 +1,82 @@
 [
-  {"sona": "apple", "pilt": "oun.png"},
-  {"sona": "cat", "pilt": "kass.png"},
-  {"sona": "dog", "pilt": "koer.png"}
+  {
+    "sona": "apple",
+    "pilt": "oun.png"
+  },
+  {
+    "sona": "cat",
+    "pilt": "kass.png"
+  },
+  {
+    "sona": "dog",
+    "pilt": "koer.png"
+  },
+  {
+    "sona": "rabbit",
+    "pilt": "janes.jpg"
+  },
+  {
+    "sona": "horse",
+    "pilt": "hobune.jpg"
+  },
+  {
+    "sona": "cow",
+    "pilt": "lehm.jpg"
+  },
+  {
+    "sona": "duck",
+    "pilt": "part.jpg"
+  },
+  {
+    "sona": "elephant",
+    "pilt": "elevant.jpg"
+  },
+  {
+    "sona": "banana",
+    "pilt": "banaan.jpg"
+  },
+  {
+    "sona": "carrot",
+    "pilt": "porgand.jpg"
+  },
+  {
+    "sona": "bread",
+    "pilt": "sai.jpg"
+  },
+  {
+    "sona": "cheese",
+    "pilt": "juust.jpg"
+  },
+  {
+    "sona": "book",
+    "pilt": "raamat.jpg"
+  },
+  {
+    "sona": "chair",
+    "pilt": "tool.jpg"
+  },
+  {
+    "sona": "table",
+    "pilt": "laud.jpg"
+  },
+  {
+    "sona": "bed",
+    "pilt": "voodi.jpg"
+  },
+  {
+    "sona": "ball",
+    "pilt": "pall.jpg"
+  },
+  {
+    "sona": "car",
+    "pilt": "auto.jpg"
+  },
+  {
+    "sona": "bus",
+    "pilt": "buss.jpg"
+  },
+  {
+    "sona": "bicycle",
+    "pilt": "jalgratas.jpg"
+  }
 ]
