@@ -127,7 +127,9 @@ def mangi_uhendamine(sonavara, paaride_arv):
     leitud_sonad = []
     print(sonad, pildid)
     while len(leitud_sonad) < len(sonad):
-        sona = input("Sisesta sõna: ")
+        sona = input("Sisesta sõna või lõpetamiseks 'q': ").strip()
+        if sona.lower() == "q":
+            break
         pilt = input("Sisesta pilt: ")
         if sona not in sonad or pilt not in pildid:
             print("Sisestatud sõna või pilt ei kuulu mängu.")
@@ -139,7 +141,11 @@ def mangi_uhendamine(sonavara, paaride_arv):
             print("Vale paar!")
         else:
             print("See sõna on juba leitud!")
-    print("Kõik paarid leitud!")
+    if len(leitud_sonad) == len(sonad):
+        print("Kõik paarid leitud!")
+        return True
+    else:
+        return False
 
 
 # Mälumäng
@@ -181,7 +187,7 @@ def mangi_memory(sonavara, paaride_arv):
     """Käivitab memory mängu terminalis."""
     kaardid = loo_memory_mang(sonavara, paaride_arv)
     leitud_kaardid = []
-    while len(leitud_kaardid) < len(kaardid) * 2:
+    while len(leitud_kaardid) < len(kaardid):
         for indeks, kaart in enumerate(kaardid):
             if indeks not in leitud_kaardid:
                 print(f"{indeks}: ?")
@@ -210,10 +216,26 @@ def mangi_memory(sonavara, paaride_arv):
         if jätka == "q":
             break
     print("Mäng läbi! Leitud paaride arv:", len(leitud_kaardid) // 2)
+    return len(leitud_kaardid) == len(kaardid)
 
+
+# Edusammude salvestamine
+def salvesta_edusammud(failinimi, edusammud):
+    """Salvestab edusammud JSON faili."""
+    with open(failinimi, "w", encoding="utf-8") as fail:
+        json.dump(edusammud, fail, indent=2)
+
+def loe_edusammud(failinimi):
+    """Loeb edusammud JSON failist."""
+    try:
+        with open(failinimi, "r", encoding="utf-8") as fail:
+            return json.load(fail)
+    except FileNotFoundError:
+        return {"hangman": 0, "pildi_nimetamine": 0, "uhendamine": 0, "malumang": 0}
 
 if __name__ == "__main__":
     sonavara = loe_sonavara("sonavara.json")
+    edusammud = loe_edusammud("edusammud.json")
     while True:
         print("1. Hangman")
         print("2. Pildimäng")
@@ -224,16 +246,26 @@ if __name__ == "__main__":
         if valik == "1":
                 sona = random.choice(sonavara)["sona"]
                 mangi_hangman(sona)
+                edusammud["hangman"] += 1
+                salvesta_edusammud("edusammud.json", edusammud)
         elif valik == "2":
                 voorud = int(input("Mitu vooru soovid mängida? "))
                 punktid = mangi_voor(sonavara, voorud)
                 print(f"Said {punktid}/{voorud} punkti.")
+                edusammud["pildi_nimetamine"] += 1
+                salvesta_edusammud("edusammud.json", edusammud)
         elif valik == "3":
                 paarid = int(input("Mitme paariga soovid mängida? "))
-                mangi_uhendamine(sonavara, paarid)
+                lopetatud = mangi_uhendamine(sonavara, paarid)
+                if lopetatud:
+                    edusammud["uhendamine"] += 1
+                    salvesta_edusammud("edusammud.json", edusammud)
         elif valik == "4":
                 paarid = int(input("Mitme paariga soovid mängida? "))
-                mangi_memory(sonavara, paarid)
+                lopetatud = mangi_memory(sonavara, paarid)
+                if lopetatud:
+                    edusammud["malumang"] += 1
+                    salvesta_edusammud("edusammud.json", edusammud)
         elif valik == "0":
                 break
         else:
