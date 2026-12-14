@@ -89,7 +89,8 @@ def mangi_voor(sonavara, kusimuste_arv):
 
 # Ühendamismäng
 def loo_uhendamise_mang(sonavara, paaride_arv):
-    """Tagastab juhuslikult valitud sõnade ja piltide loendid."""
+    """Tagastab segatud sõnade ja piltide loendid."""
+    paaride_arv = min(paaride_arv, len(sonavara))
     valitud = random.sample(sonavara, paaride_arv)
     sonad = []
     pildid = []
@@ -111,7 +112,7 @@ def kontrolli_paari(sonavara, sona, pilt):
     return False
 
 def paku_paari(sonavara, sona, pilt, leitud_sonad):
-    """Kontrollib, kas pakutud sõna ja pilt moodustavad õige paari ning kas sõna on juba leitud."""
+    """Tagastab "oige", "vale" või "juba_leitud" ning õige paari korral täiendab leitud_sonad loendit."""
     if sona in leitud_sonad:
         return "juba_leitud"
     if kontrolli_paari(sonavara, sona, pilt):
@@ -125,7 +126,7 @@ def mangi_uhendamine(sonavara, paaride_arv):
     sonad, pildid = loo_uhendamise_mang(sonavara, paaride_arv)
     leitud_sonad = []
     print(sonad, pildid)
-    while len(leitud_sonad) < paaride_arv:
+    while len(leitud_sonad) < len(sonad):
         sona = input("Sisesta sõna: ")
         pilt = input("Sisesta pilt: ")
         if sona not in sonad or pilt not in pildid:
@@ -140,8 +141,11 @@ def mangi_uhendamine(sonavara, paaride_arv):
             print("See sõna on juba leitud!")
     print("Kõik paarid leitud!")
 
+
+# Mälumäng
 def loo_memory_mang(sonavara, paaride_arv):
     """Tagastab ühe segatud kaardipaki memory mänguks."""
+    paaride_arv = min(paaride_arv, len(sonavara))
     valitud = random.sample(sonavara, paaride_arv)
     kaardipakk = []
     for i in valitud:
@@ -161,7 +165,7 @@ def kas_memory_paar(kaardid, esimene, teine):
             return False
 
 def paku_memory_paari(kaardid, esimene, teine, leitud_kaardid):
-    """Kontrollib, kas pakutud kaardid moodustavad memory mängus paari ning kas kaart on juba leitud."""
+    """Tagastab "oige", "vale", "sama_kaart" või "juba_leitud" ning õige paari korral täiendab leitud_kaardid loendit."""
     if esimene == teine:
         return "sama_kaart"
     if esimene in leitud_kaardid or teine in leitud_kaardid:
@@ -177,7 +181,7 @@ def mangi_memory(sonavara, paaride_arv):
     """Käivitab memory mängu terminalis."""
     kaardid = loo_memory_mang(sonavara, paaride_arv)
     leitud_kaardid = []
-    while len(leitud_kaardid) < paaride_arv * 2:
+    while len(leitud_kaardid) < len(kaardid) * 2:
         for indeks, kaart in enumerate(kaardid):
             if indeks not in leitud_kaardid:
                 print(f"{indeks}: ?")
@@ -207,6 +211,7 @@ def mangi_memory(sonavara, paaride_arv):
             break
     print("Mäng läbi! Leitud paaride arv:", len(leitud_kaardid) // 2)
 
+
 if __name__ == "__main__":
     sonavara = loe_sonavara("sonavara.json")
     while True:
@@ -220,12 +225,15 @@ if __name__ == "__main__":
                 sona = random.choice(sonavara)["sona"]
                 mangi_hangman(sona)
         elif valik == "2":
-                punktid = mangi_voor(sonavara, 5)
-                print(f"Said {punktid}/5 punkti.")
+                voorud = int(input("Mitu vooru soovid mängida? "))
+                punktid = mangi_voor(sonavara, voorud)
+                print(f"Said {punktid}/{voorud} punkti.")
         elif valik == "3":
-                mangi_uhendamine(sonavara, 2)
+                paarid = int(input("Mitme paariga soovid mängida? "))
+                mangi_uhendamine(sonavara, paarid)
         elif valik == "4":
-                mangi_memory(sonavara, 3)
+                paarid = int(input("Mitme paariga soovid mängida? "))
+                mangi_memory(sonavara, paarid)
         elif valik == "0":
                 break
         else:
