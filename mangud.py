@@ -255,13 +255,27 @@ if __name__ == "__main__":
                 edusammud["pildi_nimetamine"] += 1
                 salvesta_edusammud("edusammud.json", edusammud)
         elif valik == "3":
-                paarid = int(input("Mitme paariga soovid mängida? "))
+                try:
+                    paarid = int(input("Mitme paariga soovid mängida? "))
+                except ValueError:
+                    print("Palun sisesta täisarv.")
+                    continue
+                if paarid < 1:
+                    print("Palun sisesta positiivne paaride arv.")
+                    continue
                 lopetatud = mangi_uhendamine(sonavara, paarid)
                 if lopetatud:
                     edusammud["uhendamine"] += 1
                     salvesta_edusammud("edusammud.json", edusammud)
         elif valik == "4":
-                paarid = int(input("Mitme paariga soovid mängida? "))
+                try:
+                    paarid = int(input("Mitme paariga soovid mängida? "))
+                except ValueError:
+                    print("Palun sisesta täisarv.")
+                    continue
+                if paarid < 1:
+                    print("Palun sisesta positiivne paaride arv.")
+                    continue
                 lopetatud = mangi_memory(sonavara, paarid)
                 if lopetatud:
                     edusammud["malumang"] += 1
