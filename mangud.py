@@ -73,7 +73,7 @@ def vali_kusimus(sonavara):
     """Valib juhusliku küsimuse sõnavarast."""
     return random.choice(sonavara)
 
-def mangi_voor(sonavara, kusimuste_arv):
+def mangi_voor(sonavara, kusimuste_arv, edusammud=None):
     """Käivitab pildimängu vooru terminalis, tagastab punktisumma."""
     punktid = 0
     for k in range(kusimuste_arv):
@@ -84,6 +84,9 @@ def mangi_voor(sonavara, kusimuste_arv):
             print("Õige!")
         else:
             print(f"Vale! Õige vastus on: {kusimus['sona']}")
+        if edusammud is not None:
+            edusammud["pildi_nimetamine"] += 1
+            salvesta_edusammud("edusammud.json", edusammud)
     return punktid
 
 
@@ -249,11 +252,9 @@ if __name__ == "__main__":
                 edusammud["hangman"] += 1
                 salvesta_edusammud("edusammud.json", edusammud)
         elif valik == "2":
-                voorud = int(input("Mitu vooru soovid mängida? "))
-                punktid = mangi_voor(sonavara, voorud)
+                voorud = int(input("Mitmele küsimusele soovid vastata? "))
+                punktid = mangi_voor(sonavara, voorud, edusammud)
                 print(f"Said {punktid}/{voorud} punkti.")
-                edusammud["pildi_nimetamine"] += 1
-                salvesta_edusammud("edusammud.json", edusammud)
         elif valik == "3":
                 try:
                     paarid = int(input("Mitme paariga soovid mängida? "))
