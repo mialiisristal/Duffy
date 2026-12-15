@@ -230,15 +230,24 @@ def salvesta_edusammud(failinimi, edusammud):
 
 def loe_edusammud(failinimi):
     """Loeb edusammud JSON failist."""
+    edusammud = {
+        "hangman": 0,
+        "pildi_nimetamine": 0,
+        "uhendamine": 0,
+        "malumang": 0
+    }
     try:
         with open(failinimi, "r", encoding="utf-8") as fail:
-            return json.load(fail)
-    except FileNotFoundError:
-        return {"hangman": 0, "pildi_nimetamine": 0, "uhendamine": 0, "malumang": 0}
+            salvestatud = json.load(fail)
+            edusammud.update(salvestatud)
+    except (FileNotFoundError, json.JSONDecodeError):
+        print("Edusammude faili ei leitud või see oli vigane. Kasutan algseisu.")
+    return edusammud
 
 if __name__ == "__main__":
     sonavara = loe_sonavara("sonavara.json")
     edusammud = loe_edusammud("edusammud.json")
+    print(loe_edusammud("test_edusammud.json"))
     while True:
         print("1. Hangman")
         print("2. Pildimäng")
