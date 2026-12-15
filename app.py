@@ -2,6 +2,7 @@ from flask import Flask, render_template, request, session, redirect, url_for
 from mangud import (
     peida_sona, loe_valed_pakkumised, kas_voidetud,
     loe_sonavara, vali_kusimus, kontrolli_vastust,
+    loe_edusammud, salvesta_edusammud,
 )
 
 app = Flask(__name__)
@@ -17,6 +18,7 @@ def menuu():
 def nimi():
     if "nimi_kusimus" not in session:
         session["nimi_kusimus"] = vali_kusimus(loe_sonavara("sonavara.json"))
+        session["nimi_salvestatud"] = False
     return render_template(
         "kirjuta_nimi.html",
         kusimus=session["nimi_kusimus"],
@@ -30,6 +32,11 @@ def nimi_vasta():
     if kusimus:
         oige = kontrolli_vastust(request.form["vastus"], kusimus["sona"])
         session["nimi_tulemus"] = {"oige": oige, "sona": kusimus["sona"]}
+        if not session.get("nimi_salvestatud", False):
+            edusammud = loe_edusammud("edusammud.json")
+            edusammud["pildi_nimetamine"] += 1
+            salvesta_edusammud("edusammud.json", edusammud)
+            session["nimi_salvestatud"] = True
     return redirect(url_for("nimi"))
 
 @app.route("/nimi/uus") #kustutab mängu info et saaks järgmisele lehele värske infoga minna
@@ -46,6 +53,7 @@ def hangman():
         session["sona"] = kusimus["sona"]
         session["pilt"] = kusimus["pilt"]
         session["pakutud"] = []
+        session["hangman_salvestatud"] = False
 
     sona = session["sona"]
     pakutud = session["pakutud"]
@@ -67,12 +75,20 @@ def hangman_paku():
     taht = request.form["taht"].strip().lower()
     if len(taht) == 1 and taht.isalpha() and taht not in session["pakutud"]:
         session["pakutud"] = session["pakutud"] + [taht]
+    sona = session["sona"]
+    pakutud = session["pakutud"]
+    lopetatud = kas_voidetud(sona, pakutud) or loe_valed_pakkumised(sona, pakutud) >= 6
+    if lopetatud and not session["hangman_salvestatud"]:
+        edusammud = loe_edusammud("edusammud.json")
+        edusammud["hangman"] += 1
+        salvesta_edusammud("edusammud.json", edusammud)
+        session["hangman_salvestatud"] = True
     return redirect(url_for("hangman"))
 
 @app.route("/hangman/uus")
 def hangman_uus():
     session.pop("sona", None)
-    session.pop("sona", None)
+    session.pop("pakutud", None)
     session.pop("pilt", None)
     return redirect(url_for("hangman"))
 
