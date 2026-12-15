@@ -5,8 +5,8 @@
 }
 body {
     font-family: 'Nunito', Arial, sans-serif;
-    background-color: #f4e1dd;
-    color: #333;
+    background-color: #f8f3eb;
+    color: #594438;
     display: flex;
     flex-direction: column;
 }
@@ -30,29 +30,29 @@ header {
     flex-wrap: wrap;
     gap: 0.5rem;
     padding: 1rem 2rem;
-    background-color: #e8b8d2;
+    background-color: #e7d5bf;
 }
 
 .logo {
     font-size: 1.5rem;
     font-weight: bold;
-    color: #333;
+    color: #594438;
 }
 
 nav a {
     margin-left: 1rem;
     text-decoration: none;
     font-weight: bold;
-    color: #333;
+    color: #594438;
     transition: color 0.3s ease;
 }
 
 nav a:hover {
-    color: #3e2030;
+    color: #3e2d23;
 }
 
 .menüü {
-    background-color: #e8b8d2;
+    background-color: #e7d5bf;
     border: none;
     padding: 0.5rem 3rem;
     font-size: 1rem;
@@ -62,7 +62,7 @@ nav a:hover {
 }
 
 .menüü:hover {
-    background-color: #d4a0c1;
+    background-color: #c5a487;
 }
 
 main {
@@ -153,33 +153,45 @@ section.mis_on_pildil_mang {
     justify-content: center;
     align-items: center;
     flex-direction: column;
+    text-align: center;
+    gap: 0.5rem;
 }
 button.mis_on_pildil_nupp {
-    background-color: #e8b8d2;
+    background-color: #e7d5bf;
     border: none;
     border-radius: 999px;
     padding: 0.6rem 1.3rem;
     margin: 1rem;
     font-size: 1rem;
     font-weight: bold;
-    color: #333;
+    color: #594438;
     cursor: pointer;
     transition: background-color 0.3s ease, transform 0.2s ease;
 }
 a.mis_on_pildil_nupp {
-    background-color: #e8b8d2;
+    background-color: #e7d5bf;
     border: none;
     border-radius: 999px;
     padding: 0.3rem 1.3rem;
     margin: 1rem;
     font-size: 1rem;
     font-weight: bold;
-    color: #333;
+    color: #594438;
     cursor: pointer;
     transition: background-color 0.3s ease, transform 0.2s ease;
 }
 button.mis_on_pildil_nupp:hover {
-    background-color: #d4a0c1;
+    background-color: #c5a487;
+}
+.mis_on_pildil_mang input {
+    padding: 0.6rem 1rem;
+    border: 2px solid #e7d5bf;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1.1rem;
+    width: 220px;
+    color: #594438;
+    background-color: #fff;
 }
 
 /* hangmani mang */
@@ -213,9 +225,9 @@ section.hangman_mang {
     height: 2.8rem;
     border: none;
     border-radius: 30px;
-    background-color: #e8b8d2;
+    background-color: #e7d5bf;
     text-decoration: none;
-    color: #333;
+    color: #594438;
     font-size: 1.1rem;
     font-weight: bold;
     cursor: pointer;
@@ -236,18 +248,18 @@ section.hangman_mang {
     margin: 1rem 0;
 }
 .teade.voit {
-    color: #2e8b57
+    color: #80664d
 }
 .teade.kaotus {
-    color: #c0392b;
+    color: #a66b58;
 }
 a.hangman_nupp { 
     display: flex;
     margin-top: 1rem;
     padding: 0.6rem 1.3rem;
-    background-color: #e8b8d2;
+    background-color: #e7d5bf;
     text-decoration: none;
-    color: #333;
+    color: #594438;
     font-weight: bold;
     border-radius: 1000px
 
@@ -256,4 +268,191 @@ img.hangman_pilt {
     width: 40%;
     height: 40%;
     border-radius: 12px;
+}
+/* Memory mäng */
+
+.memory_mang {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.memory_punktid {
+    margin: 1rem;
+    font-weight: bold;
+
+}
+/* Mängulaud */
+.memory_laud {
+    display: grid;
+    grid-template-columns: repeat(4,1fr); /* Ai, teeb 4 veergu (võrdsete laiustega kaardid)*/
+    gap: 1rem;
+    width: 100%;
+    max-width: 600px;
+}
+/* Mängukaardid */
+.memory_kaart {
+    aspect-ratio: 1 / 1; /* Ai, teeb kaardid ruudukujuliseks */
+    background-color: #e7d5bf;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Fredoka', Arial, sans-serif;
+    font-size: 1.2rem;
+    curson: pointer;
+}
+.memory_kaart:hover {
+    background-color: #c5a487;
+}
+
+.kaardi_tagakulg {
+    font-size: 2rem;
+}
+.kaardi_esikulg {
+   display: none;
+}
+.kaardi_esikulg img {
+    width: 90%;
+    height: auto;
+    border-radius: 8px;
+}
+/* Avatud kaart */
+.memory_kaart.avatud {
+    background-color: white;
+}
+.memory_kaart.avatud .kaardi_tagakulg {
+    display: none;
+}
+.memory_kaart.avatud .kaardi_esikulg {
+    display: block;
+}
+/* Leitud kaart */
+.memory_kaart.leitud {
+    background-color: #d8c6ae;
+    cursor: default;
+}
+/* Uue mängu nupp */
+
+.memory_nupp {
+    background-color: #e7d5bf;
+    border: none;
+    border-radius: 30px;
+    padding: 0.6rem 1.3rem;
+    margin-top: 1rem;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+.memory_kaart {
+    overflow: hidden;
+    min-width: 0;
+    min-height: 0;
+}
+
+.kaardi_esikulg {
+    width: 100%;
+    height: 100%;
+}
+
+.memory_kaart.avatud .kaardi_esikulg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.kaardi_esikulg img {
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+    border-radius: 8px;
+}
+/* Ühendamise mäng */
+.uhendamise_mang {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.uhendamise_laud {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    width: 90%;
+    max-width: 550px;
+    margin: 20px auto;
+}
+.sonade_tulp,
+.piltide_tulp {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 30%;
+    z-index: 1; /* Hoiab sõnad ja pildid ühendusjoontest kõrgemal kihil */
+}
+.uhendamise_sona,
+.uhendamise_pilt {
+    height: 85px;
+    background: #eee1d1;
+    border: 2px solid transparent;
+    border-radius: 15px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 18px;
+    overflow: hidden; /* Peidab üle nupu äärte ulatuva sisu */
+}
+.uhendamise_pilt img {
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+}
+.uhendamise_sona.valitud {
+    border-color: #a17b5c;
+    background: #d8bda2;
+}
+.uhendamise_sona.leitud,
+.uhendamise_pilt.leitud {
+    background: #d8c6ae;
+    border-color: #a68b6d;
+    cursor: default;
+}
+#uhendamise_jooned {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Tagab, et jooned ei blokeeri sõnade ja piltide klikkimist */
+    }
+.uhendamise_mang {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.uhendamise_pilt {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+}
+
+.uhendamise_pilt img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    min-height: 0;
+    min-width: 0;
+}
+.memory_kaart,
+.uhendamise_sona,
+.uhendamise_pilt {
+    border: 1px solid #cdb69d;
+    box-shadow: 0 3px 0 #cdb69d;
+    transition: transform 0.2s ease;
+}
+
+.memory_kaart:hover:not(.avatud),
+.uhendamise_sona:hover:not(.leitud),
+.uhendamise_pilt:hover:not(.leitud) {
+    transform: translateY(-3px);
 }

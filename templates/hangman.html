@@ -4,7 +4,8 @@
 {% block content %}
 <section class="hangman_mang">
     <h1>Hangman</h1>
-
+    <p>Õpeta Duffyle, kuidas pildil olevat asja inglise keeles kirjutada!</p>
+    
     <div class="elud">{{ "❤️" * alles }}{{ "❤️‍🩹" * (6 - alles) }}</div>
 
     <img class="hangman_pilt" src="{{ url_for('static', filename='pildid/' + kusimus.pilt) }}" 
@@ -13,7 +14,7 @@
     <div class="sona">{{ peidetud }}</div>
 
     {% if voit %}
-        <p class="teade voit">Õige!😽</p>
+        <p class="teade voit">Õige, Duffy õppis uue sõna!😽</p>
         <a class="hangman_nupp" href="/hangman/uus">Uus mäng</a>
     {% elif kaotus %}
         <p class="teade kaotus">Õige sõna oli: {{sona}}😿</p>
