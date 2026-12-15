@@ -72,13 +72,22 @@ def hangman():
 
 @app.route("/hangman/paku", methods=["POST"])
 def hangman_paku():
+    if "sona" not in session or "pakutud" not in session:
+        return redirect(url_for("hangman"))
+
+    sona = session["sona"]
+    pakutud = session["pakutud"]
+
+    if kas_voidetud(sona, pakutud) or loe_valed_pakkumised(sona, pakutud) >= 6:
+        return redirect(url_for("hangman"))
+    
     taht = request.form["taht"].strip().lower()
     if len(taht) == 1 and taht.isalpha() and taht not in session["pakutud"]:
         session["pakutud"] = session["pakutud"] + [taht]
     sona = session["sona"]
     pakutud = session["pakutud"]
     lopetatud = kas_voidetud(sona, pakutud) or loe_valed_pakkumised(sona, pakutud) >= 6
-    if lopetatud and not session["hangman_salvestatud"]:
+    if lopetatud and not session.get("hangman_salvestatud", False):
         edusammud = loe_edusammud("edusammud.json")
         edusammud["hangman"] += 1
         salvesta_edusammud("edusammud.json", edusammud)
