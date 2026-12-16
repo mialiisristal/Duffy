@@ -119,7 +119,9 @@ a.card {
 }
 a.menuu_link {
     text-decoration: none;
-    color: black;
+    color: #594438;
+    font-family: 'Fredoka', Arial, sans-serif;
+    font-weight: 500;
 }
 img.menuu_kass {
     display: flex;
