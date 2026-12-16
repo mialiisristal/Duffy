@@ -110,6 +110,7 @@ def memory():
         sonavara = loe_sonavara("sonavara.json")
         session["memory_kaardid"] = loo_memory_mang(sonavara, 6)
         session["memory_leitud"] = []
+        session["memory_salvestatud"] = False
 
     return render_template(
         "memory.html",
@@ -130,6 +131,11 @@ def memory_paku():
     )
 
     session["memory_leitud"] = leitud
+    if len(leitud) == len(kaardid) and not session.get("memory_salvestatud", False):
+        edusammud = loe_edusammud("edusammud.json")
+        edusammud["malumang"] += 1
+        salvesta_edusammud("edusammud.json", edusammud)
+        session["memory_salvestatud"] = True
 
     return {
         "tulemus": tulemus,
@@ -151,6 +157,7 @@ def uhendamine():
         session["uhendamine_sonad"] = sonad
         session["uhendamine_pildid"] = pildid
         session["uhendamine_leitud"] = []
+        session["uhendamine_salvestatud"] = False
 
     return render_template(
         "uhendamine.html",
@@ -173,6 +180,11 @@ def uhendamine_paku():
     tulemus = paku_paari(sonavara, sona, pilt, leitud)
 
     session["uhendamine_leitud"] = leitud
+    if len(leitud) == len(session["uhendamine_sonad"]) and not session.get("uhendamine_salvestatud", False):
+        edusammud = loe_edusammud("edusammud.json")
+        edusammud["uhendamine"] += 1
+        salvesta_edusammud("edusammud.json", edusammud)
+        session["uhendamine_salvestatud"] = True
 
     return {
         "tulemus": tulemus,
