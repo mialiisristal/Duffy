@@ -13,7 +13,7 @@ console.log("Teade:", teade);
 let valitudSona = null;
 let lukus = false;
 
-// Joonistab sõna ja pildi vahele ühendusjoone
+// Joonistab sõna ja pildi vahele ühendusjoone AI abil tehtud
 function joonistaJoon(sona, pilt, varv) {
     const laud = jooned.getBoundingClientRect();
     const s = sona.getBoundingClientRect();

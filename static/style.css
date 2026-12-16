@@ -299,7 +299,7 @@ img.hangman_pilt {
     border-radius: 12px;
     font-family: 'Fredoka', Arial, sans-serif;
     font-size: 1.2rem;
-    curson: pointer;
+    cursor: pointer;
 }
 .memory_kaart:hover {
     background-color: #c5a487;
