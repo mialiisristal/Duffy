@@ -73,7 +73,7 @@ def vali_kusimus(sonavara):
     """Valib juhusliku küsimuse sõnavarast."""
     return random.choice(sonavara)
 
-def mangi_voor(sonavara, kusimuste_arv):
+def mangi_voor(sonavara, kusimuste_arv, edusammud=None):
     """Käivitab pildimängu vooru terminalis, tagastab punktisumma."""
     punktid = 0
     for k in range(kusimuste_arv):
@@ -84,6 +84,9 @@ def mangi_voor(sonavara, kusimuste_arv):
             print("Õige!")
         else:
             print(f"Vale! Õige vastus on: {kusimus['sona']}")
+        if edusammud is not None:
+            edusammud["pildi_nimetamine"] += 1
+            salvesta_edusammud("edusammud.json", edusammud)
     return punktid
 
 
@@ -227,15 +230,24 @@ def salvesta_edusammud(failinimi, edusammud):
 
 def loe_edusammud(failinimi):
     """Loeb edusammud JSON failist."""
+    edusammud = {
+        "hangman": 0,
+        "pildi_nimetamine": 0,
+        "uhendamine": 0,
+        "malumang": 0
+    }
     try:
         with open(failinimi, "r", encoding="utf-8") as fail:
-            return json.load(fail)
-    except FileNotFoundError:
-        return {"hangman": 0, "pildi_nimetamine": 0, "uhendamine": 0, "malumang": 0}
+            salvestatud = json.load(fail)
+            edusammud.update(salvestatud)
+    except (FileNotFoundError, json.JSONDecodeError):
+        print("Edusammude faili ei leitud või see oli vigane. Kasutan algseisu.")
+    return edusammud
 
 if __name__ == "__main__":
     sonavara = loe_sonavara("sonavara.json")
     edusammud = loe_edusammud("edusammud.json")
+    print(loe_edusammud("test_edusammud.json"))
     while True:
         print("1. Hangman")
         print("2. Pildimäng")
@@ -249,11 +261,9 @@ if __name__ == "__main__":
                 edusammud["hangman"] += 1
                 salvesta_edusammud("edusammud.json", edusammud)
         elif valik == "2":
-                voorud = int(input("Mitu vooru soovid mängida? "))
-                punktid = mangi_voor(sonavara, voorud)
+                voorud = int(input("Mitmele küsimusele soovid vastata? "))
+                punktid = mangi_voor(sonavara, voorud, edusammud)
                 print(f"Said {punktid}/{voorud} punkti.")
-                edusammud["pildi_nimetamine"] += 1
-                salvesta_edusammud("edusammud.json", edusammud)
         elif valik == "3":
                 try:
                     paarid = int(input("Mitme paariga soovid mängida? "))

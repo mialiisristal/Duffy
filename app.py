@@ -2,8 +2,9 @@ from flask import Flask, render_template, request, session, redirect, url_for
 from mangud import (
     peida_sona, loe_valed_pakkumised, kas_voidetud,
     loe_sonavara, vali_kusimus, kontrolli_vastust,
-    loo_memory_mang, paku_memory_paari,loo_uhendamise_mang, 
-    paku_paari
+    loe_edusammud, salvesta_edusammud,
+    loo_memory_mang, paku_memory_paari,
+    loo_uhendamise_mang, paku_paari,
 )
 
 app = Flask(__name__)
@@ -19,6 +20,7 @@ def menuu():
 def nimi():
     if "nimi_kusimus" not in session:
         session["nimi_kusimus"] = vali_kusimus(loe_sonavara("sonavara.json"))
+        session["nimi_salvestatud"] = False
     return render_template(
         "kirjuta_nimi.html",
         kusimus=session["nimi_kusimus"],
@@ -32,6 +34,11 @@ def nimi_vasta():
     if kusimus:
         oige = kontrolli_vastust(request.form["vastus"], kusimus["sona"])
         session["nimi_tulemus"] = {"oige": oige, "sona": kusimus["sona"]}
+        if not session.get("nimi_salvestatud", False):
+            edusammud = loe_edusammud("edusammud.json")
+            edusammud["pildi_nimetamine"] += 1
+            salvesta_edusammud("edusammud.json", edusammud)
+            session["nimi_salvestatud"] = True
     return redirect(url_for("nimi"))
 
 @app.route("/nimi/uus") #kustutab mängu info et saaks järgmisele lehele värske infoga minna
@@ -48,6 +55,7 @@ def hangman():
         session["sona"] = kusimus["sona"]
         session["pilt"] = kusimus["pilt"]
         session["pakutud"] = []
+        session["hangman_salvestatud"] = False
 
     sona = session["sona"]
     pakutud = session["pakutud"]
@@ -66,15 +74,32 @@ def hangman():
 
 @app.route("/hangman/paku", methods=["POST"])
 def hangman_paku():
+    if "sona" not in session or "pakutud" not in session:
+        return redirect(url_for("hangman"))
+
+    sona = session["sona"]
+    pakutud = session["pakutud"]
+
+    if kas_voidetud(sona, pakutud) or loe_valed_pakkumised(sona, pakutud) >= 6:
+        return redirect(url_for("hangman"))
+    
     taht = request.form["taht"].strip().lower()
     if len(taht) == 1 and taht.isalpha() and taht not in session["pakutud"]:
         session["pakutud"] = session["pakutud"] + [taht]
+    sona = session["sona"]
+    pakutud = session["pakutud"]
+    lopetatud = kas_voidetud(sona, pakutud) or loe_valed_pakkumised(sona, pakutud) >= 6
+    if lopetatud and not session.get("hangman_salvestatud", False):
+        edusammud = loe_edusammud("edusammud.json")
+        edusammud["hangman"] += 1
+        salvesta_edusammud("edusammud.json", edusammud)
+        session["hangman_salvestatud"] = True
     return redirect(url_for("hangman"))
 
 @app.route("/hangman/uus")
 def hangman_uus():
     session.pop("sona", None)
-    session.pop("sona", None)
+    session.pop("pakutud", None)
     session.pop("pilt", None)
     return redirect(url_for("hangman"))
 
@@ -85,6 +110,7 @@ def memory():
         sonavara = loe_sonavara("sonavara.json")
         session["memory_kaardid"] = loo_memory_mang(sonavara, 6)
         session["memory_leitud"] = []
+        session["memory_salvestatud"] = False
 
     return render_template(
         "memory.html",
@@ -105,6 +131,11 @@ def memory_paku():
     )
 
     session["memory_leitud"] = leitud
+    if len(leitud) == len(kaardid) and not session.get("memory_salvestatud", False):
+        edusammud = loe_edusammud("edusammud.json")
+        edusammud["malumang"] += 1
+        salvesta_edusammud("edusammud.json", edusammud)
+        session["memory_salvestatud"] = True
 
     return {
         "tulemus": tulemus,
@@ -126,6 +157,7 @@ def uhendamine():
         session["uhendamine_sonad"] = sonad
         session["uhendamine_pildid"] = pildid
         session["uhendamine_leitud"] = []
+        session["uhendamine_salvestatud"] = False
 
     return render_template(
         "uhendamine.html",
@@ -148,6 +180,11 @@ def uhendamine_paku():
     tulemus = paku_paari(sonavara, sona, pilt, leitud)
 
     session["uhendamine_leitud"] = leitud
+    if len(leitud) == len(session["uhendamine_sonad"]) and not session.get("uhendamine_salvestatud", False):
+        edusammud = loe_edusammud("edusammud.json")
+        edusammud["uhendamine"] += 1
+        salvesta_edusammud("edusammud.json", edusammud)
+        session["uhendamine_salvestatud"] = True
 
     return {
         "tulemus": tulemus,
