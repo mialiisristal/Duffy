@@ -3,14 +3,14 @@
 
 {% block content %}
 <section class="mis_on_pildil_mang">
-    <h1>Mis on sellel pildil?</h1>
+    <h1>Õpeta Duffyle, kuidas pildil olevat asja inglise keeles kirjutada!</h1>
 
     <img class="mis_on_pildil" src="{{ url_for('static', filename='pildid/' + kusimus.pilt) }}"
          alt="Mis see on?" >
 
     {% if tulemus %}
     {% if tulemus.oige %}
-        <p class="teade voit">Õige! 😽</p>
+        <p class="teade voit">Õige, Duffy õppis uue sõna!😽</p>
     {% else %}
         <p class="teade kaotus">Vale! Õige vastus oli: {{ tulemus.sona }}😿</p>
     {% endif %}

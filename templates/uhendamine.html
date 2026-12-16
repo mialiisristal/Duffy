@@ -1,1 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Ühendamine{% endblock %}
 
+{% block content %}
+<section class="uhendamine_mang">
+    <h1>Ühendamine</h1>
+    <p>Aita Duffyl sõnadele õiged pildid leida!</p>
+
+    <p class="uhendamise_punktid">
+    Leitud paarid:
+    <span id="uhendamise_paarid">{{ leitud|length }}</span>/{{ sonad|length }}
+</p>
+
+    <div class="uhendamise_laud">
+        <svg id="uhendamise_jooned"></svg>
+          <!-- Sõnade tulp -->
+        <div class="sonade_tulp">
+            {% for sona in sonad %}
+            <button class="uhendamise_sona{% if sona in leitud %} leitud{% endif %}"
+                    data-sona="{{ sona }}">
+                {{ sona }}
+            </button>
+            {% endfor %}
+        </div>
+
+        <!-- Piltide tulp -->
+        <div class="piltide_tulp">
+            {% for pilt in pildid %}
+            <button class="uhendamise_pilt" data-pilt="{{ pilt }}">
+                <img src="{{ url_for('static', filename='pildid/' + pilt) }}"
+                     alt="Mängupilt">
+            </button>
+            {% endfor %}
+        </div>
+
+    </div>
+       <!-- Tagasiside kasutajale -->
+    <p class="teade" id="uhendamise_teade"></p>
+
+    <button class="memory_nupp" id="uhendamine_uus">
+        Uus mäng
+    </button>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='uhendamine.js') }}"></script>
+{% endblock %}

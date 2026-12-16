@@ -1,1 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Memory{% endblock %}
 
+{% block content %}
+<section class="memory_mang">
+    <h1>Memory</h1>
+
+    <p><p>Aita Duffyl meelde jätta, milline pilt millise sõna juurde kuulub!</p></p>
+
+    <p class="memory_punktid">
+        Leitud paarid: <span id="paarid">{{ leitud|length // 2 }}</span>/{{ kaardid|length // 2 }}
+    </p>
+
+    <div class="memory_laud" id="memory_laud">
+    {% for kaart in kaardid %}
+        <button class="memory_kaart{% if loop.index0 in leitud %} avatud leitud{% endif %}"
+                data-indeks="{{ loop.index0 }}"
+                type="button">
+
+            <span class="kaardi_tagakulg">🐾</span>
+
+            <span class="kaardi_esikulg">
+                {% if kaart.tyyp == "pilt" %}
+                    <img src="{{ url_for('static', filename='pildid/' + kaart.sisu) }}"
+                         alt="Mängukaart">
+                {% else %}
+                    {{ kaart.sisu }}
+                {% endif %}
+            </span>
+
+        </button>
+    {% endfor %}
+</div>
+
+    <p class="teade" id="memory_teade"></p>
+
+    <button class="memory_nupp" id="memory_uus">
+    Uus mäng
+    </button>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='memory.js') }}"></script>
+{% endblock %}

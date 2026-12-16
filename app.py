@@ -3,6 +3,8 @@ from mangud import (
     peida_sona, loe_valed_pakkumised, kas_voidetud,
     loe_sonavara, vali_kusimus, kontrolli_vastust,
     loe_edusammud, salvesta_edusammud,
+    loo_memory_mang, paku_memory_paari,
+    loo_uhendamise_mang, paku_paari,
 )
 
 app = Flask(__name__)
@@ -104,11 +106,87 @@ def hangman_uus():
 # Teised lehed mida praegu veel pole
 @app.route("/memory")
 def memory():
-    return render_template("memory.html")
+    if "memory_kaardid" not in session:
+        sonavara = loe_sonavara("sonavara.json")
+        session["memory_kaardid"] = loo_memory_mang(sonavara, 6)
+        session["memory_leitud"] = []
+
+    return render_template(
+        "memory.html",
+        kaardid=session["memory_kaardid"],
+        leitud=session["memory_leitud"]
+    )
+@app.route("/memory/paku", methods=["POST"])
+def memory_paku():
+    andmed = request.get_json()
+    esimene = andmed["esimene"]
+    teine = andmed["teine"]
+
+    kaardid = session["memory_kaardid"]
+    leitud = session["memory_leitud"]
+
+    tulemus = paku_memory_paari(
+        kaardid, esimene, teine, leitud
+    )
+
+    session["memory_leitud"] = leitud
+
+    return {
+        "tulemus": tulemus,
+        "paarid": len(leitud) // 2,
+        "voit": len(leitud) == len(kaardid)
+    }
+@app.route("/memory/uus")
+def memory_uus():
+    session.pop("memory_kaardid", None)
+    session.pop("memory_leitud", None)
+    return redirect(url_for("memory"))
 
 @app.route("/uhendamine")
 def uhendamine():
-    return render_template("uhendamine.html")
+    if "uhendamine_sonad" not in session:
+        sonavara = loe_sonavara("sonavara.json")
+        sonad, pildid = loo_uhendamise_mang(sonavara, 6)
 
+        session["uhendamine_sonad"] = sonad
+        session["uhendamine_pildid"] = pildid
+        session["uhendamine_leitud"] = []
+
+    return render_template(
+        "uhendamine.html",
+        sonad=session["uhendamine_sonad"],
+        pildid=session["uhendamine_pildid"],
+        leitud=session["uhendamine_leitud"]
+    )
+@app.route("/uhendamine/paku", methods=["POST"])
+def uhendamine_paku():
+    andmed = request.get_json()
+    sona = andmed["sona"]
+    pilt = andmed["pilt"]
+
+    sonavara = loe_sonavara("sonavara.json")
+    leitud = session["uhendamine_leitud"]
+
+    if sona not in session["uhendamine_sonad"] or pilt not in session["uhendamine_pildid"]:
+        return {"tulemus": "vale"}, 400
+
+    tulemus = paku_paari(sonavara, sona, pilt, leitud)
+
+    session["uhendamine_leitud"] = leitud
+
+    return {
+        "tulemus": tulemus,
+        "paarid": len(leitud),
+        "voit": len(leitud) == len(session["uhendamine_sonad"])
+    }
+
+
+@app.route("/uhendamine/uus")
+def uhendamine_uus():
+    session.pop("uhendamine_sonad", None)
+    session.pop("uhendamine_pildid", None)
+    session.pop("uhendamine_leitud", None)
+
+    return redirect(url_for("uhendamine"))
 if __name__ == "__main__":
     app.run(debug=True)
